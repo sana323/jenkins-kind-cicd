@@ -1,8 +1,10 @@
+
 pipeline {
     agent any
 
     environment {
         IMAGE_NAME = 'kind-app'
+        DOCKERHUB_USER = 'sanaaah'
     }
 
     stages {
@@ -16,21 +18,9 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                script {
-                    env.IMAGE = "${env.DOCKERHUB_USER}/${IMAGE_NAME}:${BUILD_NUMBER}"
-                }
-
-                withCredentials([
-                    usernamePassword(
-                        credentialsId: 'dockerhub-credentials',
-                        usernameVariable: 'DOCKERHUB_USER',
-                        passwordVariable: 'DOCKERHUB_PASS'
-                    )
-                ]) {
-                    sh '''
-                    docker build -t $DOCKERHUB_USER/kind-app:$BUILD_NUMBER .
-                    '''
-                }
+                sh '''
+                docker build -t $DOCKERHUB_USER/$IMAGE_NAME:$BUILD_NUMBER .
+                '''
             }
         }
 
@@ -39,33 +29,47 @@ pipeline {
                 withCredentials([
                     usernamePassword(
                         credentialsId: 'dockerhub-credentials',
-                        usernameVariable: 'DOCKERHUB_USER',
-                        passwordVariable: 'DOCKERHUB_PASS'
+                        usernameVariable: 'DH_USER',
+                        passwordVariable: 'DH_PASS'
                     )
                 ]) {
                     sh '''
-                    echo "$DOCKERHUB_PASS" | docker login \
-                    -u "$DOCKERHUB_USER" --password-stdin
+                    echo "$DH_PASS" | docker login \
+                    -u "$DH_USER" --password-stdin
                     '''
                 }
             }
         }
 
-        stage('Push Image') {
+        stage('Push Docker Image') {
             steps {
-                withCredentials([
-                    usernamePassword(
-                        credentialsId: 'dockerhub-credentials',
-                        usernameVariable: 'DOCKERHUB_USER',
-                        passwordVariable: 'DOCKERHUB_PASS'
-                    )
-                ]) {
-                    sh '''
-                    docker push $DOCKERHUB_USER/kind-app:$BUILD_NUMBER
-                    '''
-                }
+                sh '''
+                docker push $DOCKERHUB_USER/$IMAGE_NAME:$BUILD_NUMBER
+                '''
             }
         }
 
+        stage('Deploy to Kubernetes') {
+            steps {
+                sh '''
+                kubectl apply -f deployment.yaml
+                kubectl apply -f service.yaml
+
+                kubectl set image deployment/kind-app \
+                nginx-app=$DOCKERHUB_USER/$IMAGE_NAME:$BUILD_NUMBER
+
+                kubectl rollout status deployment/kind-app
+                '''
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                sh '''
+                kubectl get pods
+                kubectl get services
+                '''
+            }
+        }
     }
 }
