@@ -1,10 +1,127 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Jenkins CI/CD Project</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Deployment Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        .welcome h2 {
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        .card h3 {
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .status {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Welcome to Jenkins CI/CD!</h1>
-    <h2>Application deployed on Kubernetes Kind</h2>
+
+<header>
+    <h1>Cloud Deployment Dashboard</h1>
+    <p>Automated CI/CD using Jenkins, Docker and Kubernetes</p>
+</header>
+
+<div class="container">
+
+    <section class="welcome">
+        <h2>Welcome to My DevOps Project!</h2>
+        <p>This application is deployed automatically using a Jenkins CI/CD pipeline.</p>
+    </section>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Jenkins</h3>
+            <p class="status">CI/CD Automation</p>
+            <p>Build and deployment pipeline</p>
+        </div>
+
+        <div class="card">
+            <h3>Docker</h3>
+            <p class="status">Image Created</p>
+            <p>Application containerization</p>
+        </div>
+
+        <div class="card">
+            <h3>Kubernetes</h3>
+            <p class="status">Deployment</p>
+            <p>Application running on Kind</p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>My AWS DevOps CI/CD Project | Automated Deployment</p>
+</footer>
+
 </body>
 </html>
